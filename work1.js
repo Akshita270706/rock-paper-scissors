@@ -1,30 +1,70 @@
-document.addEventListener("DOMContentLoaded", function() {
 const stone = document.getElementById("stone");
 const paper = document.getElementById("paper");
 const scissors = document.getElementById("scissors");
+
+const turn = document.getElementById("turn");
 const user = document.getElementById("user");
-const com = document.getElementById("comp");
+const computer = document.getElementById("computer");
+const draw = document.getElementById("draw");
+const result = document.getElementById("result");
 
-const choice = ["stone", "paper", "scissors"];
-stone.addEventListener("click", () => fun("stone"));
-paper.addEventListener("click", () => fun("paper"));
-scissors.addEventListener("click", () => fun("scissors"));
+let totalTurn = 0;
+let userScore = 0;
+let computerScore = 0;
+let drawScore = 0;
 
-function fun(ch) {
-    const computer = choice[Math.floor(Math.random() * choice.length)];
+const choice = ["stone","paper","scissors"];
 
-    if (computer === ch) {
-        alert(`It's a tie! with you select ${ch} and computer select ${computer}`);
-    } else if (
-        (ch === "stone" && computer === "scissors") ||
-        (ch === "paper" && computer === "stone") ||
-        (ch === "scissors" && computer === "paper")
-    ) {
-        user.innerHTML = `1 ! Win with ${ch}`;
-        com.innerHTML = `::loses! ${computer} `;
-    } else {
-        user.innerHTML = `:: lose! ${ch} `;
-        com.innerHTML = ` 1 ! wins! with ${computer} `;
-    }
+stone.addEventListener("click",()=>play("stone"));
+paper.addEventListener("click",()=>play("paper"));
+scissors.addEventListener("click",()=>play("scissors"));
+
+function play(userChoice){
+
+totalTurn++;
+turn.innerHTML = totalTurn;
+
+const computerChoice =
+choice[Math.floor(Math.random()*3)];
+
+if(userChoice===computerChoice){
+
+drawScore++;
+draw.innerHTML=drawScore;
+
+result.innerHTML=
+"😐 Draw! Both selected "+userChoice;
+
 }
-});
+
+else if(
+
+(userChoice=="stone" && computerChoice=="scissors") ||
+
+(userChoice=="paper" && computerChoice=="stone") ||
+
+(userChoice=="scissors" && computerChoice=="paper")
+
+){
+
+userScore++;
+
+user.innerHTML=userScore;
+
+result.innerHTML=
+"🎉 You Win! Computer selected "+computerChoice;
+
+}
+
+else{
+
+computerScore++;
+
+computer.innerHTML=computerScore;
+
+result.innerHTML=
+"😢 Computer Wins! Computer selected "+computerChoice;
+
+}
+
+}
