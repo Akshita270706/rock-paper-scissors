@@ -1,66 +1,104 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rock Paper Scissors</title>
 
-        #mdiv {
-            width: 70%;
-            margin: auto;
-            height: 100%;
-            background-color: beige;
-        }
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
 
-        img {
-            width: 40%;
-            height: 30%;
-            margin: 5%;
-        }
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
 
-        #d1 {
-            width: 50%;
-            margin: 10px 5px;
-            padding: 10%;
-            display: flex;
-        }
+.container{
+    width:500px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 15px rgba(0,0,0,.4);
+}
 
-        h2 {
-            text-align: center;
-        }
-        #d3{
-            width: 50%;
-            height:60%;
-            margin:auto;
-        }
-        h3{
-            padding:10px;
-            text-decoration-style: arial ;
-        }
-    </style>
-     <script src="work1.js"></script>
+h1{
+    margin-bottom:20px;
+}
+
+.images{
+    display:flex;
+    justify-content:space-around;
+    margin:25px 0;
+}
+
+.images img{
+    width:100px;
+    height:100px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.images img:hover{
+    transform:scale(1.15);
+}
+
+.score{
+    margin-top:20px;
+}
+
+.score h3{
+    margin:8px 0;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    color:green;
+    font-weight:bold;
+}
+</style>
+
 </head>
-
 <body>
-    <div id="mdiv">
-        <h2>ROCk, PAPER, Seccisor Game</h2>
-        <div id="d1">
-            <img src="stone.jpg" alt="" id="stone">
-            <img src="paper.jpg" alt="" id="paper">
-            <img src="download.png" alt="" id="scissors">
-        </div>
-        <div id="d3">
-            <h3>Your Score is = <span id="user"></span></h3>
-            <h3>Computer Score is = <span id="comp"></span></h3>
-        </div>
-    </div>
-</body>
 
+<div class="container">
+
+<h1>Rock Paper Scissors</h1>
+
+<div class="images">
+
+<img src="stone.jpg" id="stone">
+
+<img src="paper.jpg" id="paper">
+
+<img src="download.png" id="scissors">
+
+</div>
+
+<div class="score">
+
+<h3>Total Turns : <span id="turn">0</span></h3>
+
+<h3>Your Wins : <span id="user">0</span></h3>
+
+<h3>Computer Wins : <span id="computer">0</span></h3>
+
+<h3>Draw : <span id="draw">0</span></h3>
+
+</div>
+
+<h2 id="result">Choose One</h2>
+
+<script src="work1.js"></script>
+
+</body>
 </html>
